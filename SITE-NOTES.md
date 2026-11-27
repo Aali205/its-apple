@@ -1,4 +1,4 @@
-# It's Apple — store website
+﻿# It's Apple — store website
 
 A fast, no-build website for **It's Apple** (Instagram: @its_apple_110), an electronics shop in Shaalan, Damascus.
 Open `index.html` through a local server (see "Run it" below) or upload the whole folder to any static host.
@@ -48,7 +48,7 @@ Images are saved in `assets/img/` and the raw captures are in `assets/raw/`. Sec
 - Only transform and opacity animate, and there's a reduced-motion fallback.
 
 ## Updating the live site
-After editing any CSS or JS file, raise the `?v=3` number on its link in `index.html` (e.g. `?v=4`) so visitors' browsers load the new version instead of a cached one.
+After editing any CSS or JS file, raise the `?v=4` number on its link in `index.html` (e.g. `?v=5`) so visitors' browsers load the new version instead of a cached one.
 
 ## Run it
 ```powershell

@@ -325,6 +325,7 @@
           ${specs ? `<h2 class="h3">${t("specs")}</h2><table class="spec">${specs}<tr><th>${t("brand")}</th><td><a href="#/b/${p.brand}">${esc(b?.name)}</a></td></tr><tr><th>${t("category")}</th><td><a href="#/c/${c.id}">${esc(L(c))}</a></td></tr></table>` : ""}
         </div>
       </div>
+      <div class="buybar" id="buyBar" aria-hidden="true"><span class="bb-name">${esc(L(p.name))}<b>${usd(p) != null ? fmtUSD(usd(p)) : t("priceOnRequest")}</b></span><button class="btn btn-primary" id="bbAdd" tabindex="-1">${icon("cart")} ${t("add")}</button></div>
     </section>
     ${related.length ? `<section class="wrap sec">${sectionHead(t("related"), "", "#/c/" + c.id)}${grid(related)}</section>` : ""}`;
     const after = () => {
@@ -340,6 +341,15 @@
         sync();
       });
       $("#pdpAdd").onclick = () => addToCart(p.id, v, q);
+      $("#bbAdd").onclick = () => addToCart(p.id, v, q);
+      const bar = $("#buyBar");
+      document.body.appendChild(bar); // outside #app: its page-in animation would pin "fixed" to the page instead of the screen
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(([e]) => {
+          const show = !e.isIntersecting && e.boundingClientRect.top < 0;
+          bar.classList.toggle("show", show); bar.setAttribute("aria-hidden", !show); $("#bbAdd").tabIndex = show ? 0 : -1;
+        }).observe($(".pdp-actions"));
+      }
       $("#pdpShare").onclick = async () => {
         try { if (navigator.share) await navigator.share({ title: L(p.name), url: location.href }); else { await navigator.clipboard.writeText(location.href); toast(t("copied")); } } catch (e) { }
       };
@@ -611,6 +621,7 @@
     if (typeof out === "object") { after = out.after; title = out.title || ""; out = out.html; }
     if (h === "#/" || h === "" || h === "#") after = V.home.after;
     const app = $("#app");
+    $("#buyBar")?.remove();
     app.classList.remove("page-in"); void app.offsetWidth;
     app.innerHTML = out; app.classList.add("page-in");
     document.title = (title ? title + " — " : "") + (lang === "ar" ? "It's Apple — متجر الإلكترونيات في دمشق" : "It's Apple — Electronics store in Damascus");
