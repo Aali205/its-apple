@@ -1,0 +1,6 @@
+﻿# Local tooling
+.anchor/
+.claude/
+# Raw Instagram captures (not used by the site)
+assets/raw/
+assets/logo-original.jpg

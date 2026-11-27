@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>It's Apple — متجر الإلكترونيات في دمشق</title>
+  <meta name="description" content="It's Apple — سكوترات كهربائية، سماعات، شواحن، كفرات وحقائب. جملة ومفرق، شحن لجميع المحافظات. فرعين في الشعلان، دمشق.">
+  <meta name="theme-color" content="#F8F6F1">
+  <!-- Preview for the owner: keep out of Google until prices and contacts are confirmed. Remove before launch. -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/img/logo-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+  <a class="skip" href="#app">تخطي إلى المحتوى</a>
+
+  <!-- Promo strip -->
+  <div class="promo" id="promo"></div>
+
+  <!-- Header -->
+  <header class="site-header" id="header">
+    <div class="wrap header-row">
+      <a class="brand" href="#/" aria-label="It's Apple">
+        <img src="assets/img/logo-mark.png" alt="" width="40" height="40">
+        <span class="brand-word">it’s Apple</span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="Main"></nav>
+      <div class="header-tools">
+        <form class="search" id="searchForm" role="search" autocomplete="off">
+          <span class="search-ic" id="searchIc"></span>
+          <input id="searchInput" type="search" aria-label="Search">
+          <div class="suggest" id="suggest" role="listbox"></div>
+        </form>
+        <button class="tool" id="langBtn" type="button" aria-label="Language"></button>
+        <a class="tool" href="#/wishlist" id="wishBtn" aria-label="Favourites"><span class="count" id="wishCount"></span></a>
+        <button class="tool cart-tool" id="cartBtn" type="button" aria-label="Cart"><span class="count" id="cartCount"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="site-footer" id="footer"></footer>
+
+  <!-- Cart drawer -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Cart"></aside>
+
+  <!-- Mobile bottom bar -->
+  <nav class="tabbar" id="tabbar" aria-label="Quick"></nav>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js?v=3"></script>
+  <script src="js/paper.js?v=3"></script>
+  <script src="js/hero.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
+</body>
+</html>
