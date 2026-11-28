@@ -46,9 +46,15 @@ Images are saved in `assets/img/` and the raw captures are in `assets/raw/`. Sec
 - Hero adapted from Ali's design library: *Ṭabaqāt, the Contour-Stack Headline* (`daily-originals/2026-11-03_2105_scroll-contour-stack-headline`). It reuses the library piece's sticky stage, lerped scroll, `seg()` phases, CSS-3D sheets and billboarded tabs.
 - The sheets are the **real logo cut into its 7 paper layers** (`assets/img/logo-layers/l0–l6.png`, separated by colour; hidden parts are filled so each layer reads as a whole sheet). At rest the gap is 0, so the stack is the logo. Scrolling tilts it, fans the layers apart with a clickable department label on each (labels run outward and sit above the stack so they never cover the colours), then presses it back into the logo. Phones use smaller tilt, a wider fan and short labels.
 - Only transform and opacity animate, and there's a reduced-motion fallback.
+- **Intro splash** (`js/intro.js`, markup at the top of `index.html`, styles at the end of `css/style.css`). It plays every time the site is opened or refreshed, about 3.5 s:
+  - the 7 logo layers slide in from their own side and stack into the logo (blue base first, leaf last);
+  - "it's Apple" rises letter by letter, then the colour strip and the tagline;
+  - the paper lifts off with orange, pink and blue sheets behind it.
+  - Tapping or pressing any key skips it. If the logo images take more than 2.5 s to load, it skips itself.
+  - Moving between pages inside the site doesn't replay it. To turn it off, delete the `<div class="intro">` block from `index.html`.
 
 ## Updating the live site
-After editing any CSS or JS file, raise the `?v=4` number on its link in `index.html` (e.g. `?v=5`) so visitors' browsers load the new version instead of a cached one.
+After editing any CSS or JS file, raise the `?v=5` number on its link in `index.html` (e.g. `?v=6`) so visitors' browsers load the new version instead of a cached one.
 
 ## Run it
 ```powershell

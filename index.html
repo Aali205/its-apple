@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
@@ -12,9 +12,27 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <!-- Intro splash: plays on every page load / refresh. Set before the first paint so the site never flashes. -->
+  <script>document.documentElement.classList.add("intro-on");</script>
 </head>
 <body>
+  <!-- Intro splash (js/intro.js): the logo assembles from its paper layers, then the name -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <span class="intro-sheet s-blue"></span><span class="intro-sheet s-pink"></span><span class="intro-sheet s-orange"></span>
+    <div class="intro-sheet intro-paper">
+      <div class="intro-mark">
+        <div class="intro-logo">
+          <span class="intro-shadow"></span>
+          <img src="assets/img/logo-layers/l0.png" alt=""><img src="assets/img/logo-layers/l1.png" alt=""><img src="assets/img/logo-layers/l2.png" alt=""><img src="assets/img/logo-layers/l3.png" alt=""><img src="assets/img/logo-layers/l4.png" alt=""><img src="assets/img/logo-layers/l5.png" alt=""><img src="assets/img/logo-layers/l6.png" alt="">
+        </div>
+        <p class="intro-word">it’s Apple</p>
+        <span class="intro-bar"></span>
+        <p class="intro-tag"></p>
+      </div>
+      <button class="intro-skip" type="button" tabindex="-1"></button>
+    </div>
+  </div>
   <a class="skip" href="#app">تخطي إلى المحتوى</a>
 
   <!-- Promo strip -->
@@ -55,9 +73,10 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/data.js?v=4"></script>
-  <script src="js/paper.js?v=4"></script>
-  <script src="js/hero.js?v=4"></script>
-  <script src="js/app.js?v=4"></script>
+  <script src="js/data.js?v=5"></script>
+  <script src="js/paper.js?v=5"></script>
+  <script src="js/hero.js?v=5"></script>
+  <script src="js/app.js?v=5"></script>
+  <script src="js/intro.js?v=5"></script>
 </body>
 </html>

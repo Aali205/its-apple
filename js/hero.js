@@ -73,7 +73,7 @@
     const meter = [...root.querySelectorAll(".hero-meter i")];
     const hint = root.querySelector(".scroll-hint");
 
-    let target = 0, p = reduce ? .6 : 0, raf = 0, alive = true, intro = reduce ? 1 : 0, t0 = 0;
+    let target = 0, p = reduce ? .6 : 0, raf = 0, alive = true, intro = reduce ? 1 : 0, t0 = 0, held = false;
     let ox = 0, oy = 0, tox = 0, toy = 0;           // pointer orbit (a few degrees)
 
     function measure() {
@@ -131,7 +131,9 @@
 
     function frame(now) {
       if (!alive) return;
-      if (!t0) t0 = now; intro = Math.min(1, (now - t0) / 1700);
+      // while the intro splash covers the page, hold still; the logo is then already assembled when it lifts
+      if (document.documentElement.classList.contains("intro-on")) { held = true; raf = requestAnimationFrame(frame); return; }
+      if (!t0) t0 = held ? now - 1700 : now; intro = Math.min(1, (now - t0) / 1700);
       p += (target - p) * .12;          // lerped progress (from the library piece)
       ox += (tox - ox) * .06; oy += (toy - oy) * .06;
       render();
